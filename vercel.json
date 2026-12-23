@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "dnf install -y cairo dejavu-sans-fonts && python3 -m pip install --user -r website/requirements.txt && npm ci --omit=dev --ignore-scripts",
+  "buildCommand": "python3 scripts/prepare-website.py",
+  "outputDirectory": "website/_site",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/.well-known/(.*)",
+      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+    },
+    {
+      "source": "/(.*)\\.md",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+    }
+  ]
+}
