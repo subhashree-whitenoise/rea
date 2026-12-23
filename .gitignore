@@ -84,3 +84,4 @@ website/.i18n-*/
 PRODUCT.md
 DESIGN.md
 .vercel
+.env*
