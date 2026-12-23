@@ -85,3 +85,4 @@ PRODUCT.md
 DESIGN.md
 .vercel
 .env*
+.node/

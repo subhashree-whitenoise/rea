@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r website/requirements.txt && npm ci --omit=dev --ignore-scripts",
-  "buildCommand": ".venv/bin/python scripts/prepare-website.py",
+  "installCommand": "mkdir -p .node && curl -fsSL https://nodejs.org/dist/v$(cat .nvmrc)/node-v$(cat .nvmrc)-linux-x64.tar.xz | tar -xJ --strip-components=1 -C .node && python3 -m venv .venv && .venv/bin/python -m pip install -r website/requirements.txt && PATH=$PWD/.node/bin:$PATH npm ci --omit=dev --ignore-scripts",
+  "buildCommand": "PATH=$PWD/.node/bin:$PATH .venv/bin/python scripts/prepare-website.py",
   "outputDirectory": "website/_site",
   "trailingSlash": true,
   "headers": [
